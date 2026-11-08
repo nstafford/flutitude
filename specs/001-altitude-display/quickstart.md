@@ -1,7 +1,7 @@
 # Quickstart: Validating Altitude Display
 
 ## Windows / VS Code (development)
-Prerequisite: install the Flutter SDK and add it to PATH (not yet installed here); run
+Prerequisite: install the Flutter SDK and add it to PATH; run
 `flutter doctor`.
 
 1. One-time scaffold (if not done): `flutter create --platforms=ios --project-name flutitude .`
@@ -10,19 +10,16 @@ Prerequisite: install the Flutter SDK and add it to PATH (not yet installed here
 4. `flutter test` — expect all unit/widget tests to pass (units, splash, each location state).
 5. Commit everything including `ios/` and `pubspec.lock`, then push.
 
-## MacInCloud / Xcode (build and device validation)
-Prerequisites: Flutter SDK, Xcode, CocoaPods, an Apple ID for signing, an iPhone.
+## GitHub Actions / TestFlight
 
-1. `git clone <repo>` and `cd flutitude`
-2. `flutter pub get`, then `cd ios && pod install && cd ..`
-3. Open `ios/Runner.xcworkspace` in Xcode; set the signing Team and a unique bundle identifier.
-4. Run on the iOS Simulator: `flutter run` (simulated GPS; set a location via Features > Location).
-5. Run on a physical iPhone for real GPS validation.
-6. Commit any `Podfile.lock` and Xcode project changes back to the repo.
+Push to GitHub to run analysis, tests, and an unsigned simulator build on a hosted Mac.
+Follow the [TestFlight setup](../../README.md#testflight-setup) to configure signing and
+manually upload a build. Install it through TestFlight on a physical iPhone for real GPS
+validation. Apple must process the build before it becomes available to testers.
 
 ## Expected outcomes (maps to spec)
-- Windows can verify: analyze and tests pass. Only the Mac can verify: build, signing, simulator,
-  and real-GPS behavior below.
+- Windows can verify analysis and tests; GitHub Actions verifies the iOS build and signs
+  manual TestFlight releases. Real-GPS behavior below requires a physical iPhone.
 - App stays in portrait; accuracy line "± N ft" appears when reported; no update for 30 s shows
   "Waiting for GPS".
 - Splash image shows ~2 s, then the main screen (US2, FR-001/002).
